@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.0">
+  <constants>
+  </constants>
+  <classes>
+  </classes>
+  <dictionaries>
+  </dictionaries>
+  <menus>
+  </menus>
+  <module_parameters>
+  </module_parameters>
+  <files>
+  </files>
+  <user_rights>
+    <groups>
+    </groups>
+    <profiles>
+    </profiles>
+  </user_rights>
+</itop_design>
