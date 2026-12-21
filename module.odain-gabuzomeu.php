@@ -96,27 +96,32 @@ class odain_gabuzomeuInstaller extends ModuleInstallerAPI
 			$sLang = str_replace(' ', '_', strtolower($oConfiguration->GetDefaultLanguage()));
 		}
 
-		$sModuleDir = APPROOT.'env-'.MetaModel::GetEnvironment().'/odain-gabuzomeu';
-		if (!is_dir($sModuleDir.'/data')) {
-			SetupLog::Info("Cannot find for struct data: $sModuleDir");
-			$sModuleDir = dirname(__FILE__);
-			SetupLog::Info("Searching struct data instead: $sModuleDir");
+		$sModuleDir1 = dirname(__FILE__) . '/data';
+		$sModuleDir2 = APPROOT.'env-'.MetaModel::GetEnvironment().'/odain-gabuzomeu/data';
+		$sModuleDir3 = APPROOT.'env-'.MetaModel::GetEnvironment().'-build/odain-gabuzomeu/data';
+
+		$sFilenameToUse = null;
+		foreach ([$sModuleDir1, $sModuleDir2, $sModuleDir3] as $sDir){
+			$sFileName = $sDir."/$sLang.data.odain-gabuzomeu.xml";
+			if (is_file($sFileName)){
+				$sFilenameToUse = $sFileName;
+				SetupLog::Info("Struct data filename OK: $sFilenameToUse");
+				continue;
+			}
+			$sFileName = $sDir."/en_us.data.odain-gabuzomeu.xml";
+			if (is_file($sFileName)){
+				SetupLog::Info("Struct data filename OK: $sFilenameToUse");
+				$sFilenameToUse = $sFileName;
+			}
+			SetupLog::Info("Cannot find struct data: $sDir");
 		}
 
-		$sFileName = $sModuleDir."/data/".$sLang.".data.odain-gabuzomeu.xml";
-		SetupLog::Info("Searching file: $sFileName");
-		if (!file_exists($sFileName)) {
-			SetupLog::Info("Cannot find for struct data: $sFileName");
-			$sFileName = $sModuleDir."/data/en_us.data.odain-gabuzomeu.xml";
-			SetupLog::Info("Use for struct data: $sFileName");
-		}
-
-		SetupLog::Info("Loading file: $sFileName");
+		SetupLog::Info("Loading file: $sFilenameToUse");
 		$oDataLoader = new XMLDataLoader();
 		CMDBObject::SetTrackInfo("Initialization");
 		$oMyChange = CMDBObject::GetCurrentChange();
 		$oDataLoader->StartSession($oMyChange);
-		$oDataLoader->LoadFile($sFileName, false, true);
+		$oDataLoader->LoadFile($sFilenameToUse, false, true);
 		$oDataLoader->EndSession();
 	}
 
