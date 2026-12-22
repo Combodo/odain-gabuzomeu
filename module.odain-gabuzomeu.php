@@ -96,8 +96,7 @@ class odain_gabuzomeuInstaller extends ModuleInstallerAPI
 			$sLang = str_replace(' ', '_', strtolower($oConfiguration->GetDefaultLanguage()));
 		}
 
-		$sFilenameToUse = APPROOT . "/shadok123/" . $sFileName;
-		/*$sModuleDirFirstInstallDir = APPROOT.'env-'.MetaModel::GetEnvironment().'/odain-gabuzomeu/data';
+		$sModuleDirFirstInstallDir = APPROOT.'env-'.MetaModel::GetEnvironment().'/odain-gabuzomeu/data';
 		$sModuleDirUpdateDir = APPROOT.'env-'.MetaModel::GetEnvironment().'-build/odain-gabuzomeu/data';
 
 		$sFilenameToUse = null;
@@ -112,9 +111,9 @@ class odain_gabuzomeuInstaller extends ModuleInstallerAPI
 				$sFilenameToUse = $sFileName;
 			}
 			SetupLog::Info("Cannot find struct data: $sDir");
-		}*/
+		}
 
-		//if (! is_null($sFilenameToUse)) {
+		if (! is_null($sFilenameToUse)) {
 			//no need to fail setup
 			SetupLog::Info("Loading file: $sFilenameToUse");
 			$oDataLoader = new XMLDataLoader();
@@ -123,7 +122,7 @@ class odain_gabuzomeuInstaller extends ModuleInstallerAPI
 			$oDataLoader->StartSession($oMyChange);
 			$oDataLoader->LoadFile($sFilenameToUse, false, true);
 			$oDataLoader->EndSession();
-		//}
+		}
 	}
 
 	public static function AfterDatabaseUpgrade(Config $oConfiguration)
